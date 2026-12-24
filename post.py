@@ -34,7 +34,7 @@ def main():
     item = todo[0]
     if "video" in item:
         # reels: jsDelivr serves mp4 with a video content type
-        media = {"media_type": "REELS", "video_url": "https://cdn.jsdelivr.net/gh/IFESO/insta@main/" + item["video"],
+        media = {"media_type": "REELS", "video_url": f"https://cdn.jsdelivr.net/gh/IFESO/insta@{os.environ.get('GITHUB_SHA', 'main')}/" + item["video"],
                  "share_to_feed": "true", "caption": item["caption"]}
     else:
         media = {"image_url": RAW + item["image"], "caption": item["caption"]}
