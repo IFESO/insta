@@ -32,15 +32,21 @@ def main():
     if not todo:
         return print("all due items already posted")
     item = todo[0]
-    c = call(f"{IG}/media", {"image_url": RAW + item["image"], "caption": item["caption"]})
-    for _ in range(20):
+    if "video" in item:
+        # reels: jsDelivr serves mp4 with a video content type
+        media = {"media_type": "REELS", "video_url": "https://cdn.jsdelivr.net/gh/IFESO/insta@main/" + item["video"],
+                 "share_to_feed": "true", "caption": item["caption"]}
+    else:
+        media = {"image_url": RAW + item["image"], "caption": item["caption"]}
+    c = call(f"{IG}/media", media)
+    for _ in range(100):
         time.sleep(3)
         status = call(f"{c['id']}?fields=status_code")["status_code"]
         if status != "IN_PROGRESS":
             break
     if status != "FINISHED":
-        sys.exit(f"image not ready: {status}")
+        sys.exit(f"media not ready: {status}")
     call(f"{IG}/media_publish", {"creation_id": c["id"]})
-    print("posted:", item["image"])
+    print("posted:", item.get("video") or item.get("image"))
 
 main()
