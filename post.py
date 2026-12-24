@@ -18,9 +18,11 @@ def first_line(s):
     return (s or "").strip().split("\n")[0]
 
 def main():
-    queue = json.load(open("queue.json", encoding="utf-8"))
+    # a push that changes news.json posts the news at once; the daily schedule posts queue.json
+    news = os.environ.get("GITHUB_EVENT_NAME") == "push"
+    queue = json.load(open("news.json" if news else "queue.json", encoding="utf-8"))
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
-    due = sorted((q for q in queue if q["date"] <= today), key=lambda q: q["date"])
+    due = sorted((q for q in queue if q["date"] == today or (not news and q["date"] < today)), key=lambda q: q["date"])
     if not due:
         return print("nothing due")
     if not TOKEN:
