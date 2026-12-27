@@ -1,0 +1,16 @@
+name: instagram-stats
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [stats.py]
+permissions:
+  contents: read
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 stats.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
