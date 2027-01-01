@@ -18,6 +18,8 @@ def first_line(s):
     return (s or "").strip().split("\n")[0]
 
 def main():
+    if os.path.exists("PAUSE"):
+        return print("paused: nothing is posted while the PAUSE file exists")
     # a push that changes news.json posts the news at once; the daily schedule posts queue.json
     news = os.environ.get("GITHUB_EVENT_NAME") == "push"
     queue = json.load(open("news.json" if news else "queue.json", encoding="utf-8"))
