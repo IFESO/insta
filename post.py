@@ -40,6 +40,8 @@ def main():
                  "share_to_feed": "true", "caption": item["caption"]}
     else:
         media = {"image_url": RAW + item["image"], "caption": item["caption"]}
+    if item.get("ai"):
+        media["is_ai_generated"] = "true"  # Instagram's "AI info" label
     c = call(f"{IG}/media", media)
     for _ in range(100):
         time.sleep(3)
