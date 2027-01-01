@@ -16,3 +16,4 @@ print("followers", me.get("followers_count"), "posts", me.get("media_count"))
 for m in call(f"{IG}/media?fields=caption,like_count,comments_count,media_product_type,timestamp&limit=50").get("data", []):
     print(m.get("timestamp", "")[:16], m.get("media_product_type"), "like", m.get("like_count"), "comment", m.get("comments_count"), first_line(m.get("caption"))[:30])
 # checked 2026-12-28T00:05:13Z
+# checked 2027-01-01T10:10:27Z
